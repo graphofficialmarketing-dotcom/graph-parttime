@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ลงเวลาพาร์ททาม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ลงเวลาทำงานพาร์ททาม</h1>
+  <p class="sub">กรอกเวลาเข้า–ออกรายวัน · วันหยุดประจำสัปดาห์ · สรุปชั่วโมงและค่าแรง</p>
+  <div class="bar">
+    <div class="wk" id="wkNav">
+      <button id="prev" aria-label="สัปดาห์ก่อน">‹</button>
+      <b id="wkLabel" class="num"></b>
+      <button id="next" aria-label="สัปดาห์ถัดไป">›</button>
+      <button id="thisWk">สัปดาห์นี้</button>
+    </div>
+    <select id="brFilter" aria-label="กรองสาขา"></select>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="me" aria-selected="true">ลงเวลาของฉัน</button>
+    <button role="tab" data-tab="day" aria-selected="false">รายวัน</button>
+    <button role="tab" data-tab="week" aria-selected="false">รายสัปดาห์</button>
+    <button role="tab" data-tab="staff" aria-selected="false">รายชื่อพนักงาน</button>
+  </div>
+</header>
+<main>
+  <div id="status" class="warn" hidden></div>
+
+  <section id="tab-week" hidden>
+    <div class="sum" id="sumBox"></div>
+    <p class="note">กรอกเวลาเข้า–ออกในช่องของแต่ละวัน ช่องสีเทาคือวันหยุดประจำสัปดาห์ (กด “มาทำ” ถ้ามาทำงานวันนั้น) · บันทึกอัตโนมัติ</p>
+    <div class="scroll"><table class="grid"><thead id="gHead"></thead><tbody id="gBody"></tbody></table></div>
+    <div class="ded"><button id="copyBtn">คัดลอกสรุป (วางใน Sheets ได้)</button></div>
+  </section>
+
+  <section id="tab-me">
+    <form class="form me" id="mForm">
+      <label>ชื่อของฉัน<select id="mWho" required></select></label>
+      <div class="two">
+        <label>วันที่<input type="date" id="mDate" required><span class="thd" id="mDateTh"></span></label>
+        <label>สาขาที่ทำ<select id="mBr"></select></label>
+      </div>
+      <div class="two">
+        <label>เวลาเข้า<span class="punch"><span class="ts" id="mS"></span><button type="button" data-now="mS">ตอนนี้</button></span></label>
+        <label>เวลาออก<span class="punch"><span class="ts" id="mE"></span><button type="button" data-now="mE">ตอนนี้</button></span></label>
+      </div>
+      <label>พัก (นาที)<input type="number" id="mB" min="0" step="15" inputmode="numeric" placeholder="0"></label>
+      <div class="big num" id="mHrs">— ชม.</div>
+      <div class="ded"><button class="pri" type="submit">บันทึกเวลา</button><button type="button" id="mOff">ลงวันหยุด</button><button type="button" id="mClr">ล้างวันนี้</button></div>
+      <p class="note" id="mMsg" style="margin:0"></p>
+    </form>
+    <h2 style="font-size:20px">เวลาของฉันสัปดาห์นี้</h2>
+    <div class="scroll"><table><thead><tr><th>วัน</th><th>สาขา</th><th>เข้า–ออก</th><th class="tot">ชั่วโมง</th></tr></thead><tbody id="mList"></tbody></table></div>
+    <p class="note" id="mTot" style="margin-top:8px"></p>
+  </section>
+
+  <section id="tab-day" hidden>
+    <div class="dnav"><button id="dPrev" aria-label="วันก่อน">‹</button><input type="date" id="dPick" aria-label="เลือกวันที่" title="เลือกวันที่"><button id="dNext" aria-label="วันถัดไป">›</button><button id="dToday">วันนี้</button></div>
+    <h2 id="dTitle"></h2>
+    <div class="sum" id="dSum"></div>
+    <div class="days" id="dayBtns"></div>
+    <div id="dayList" class="dl"></div>
+    <div class="hours"><div></div><div><div class="hl num" id="hrLbl"></div><div class="cov num" id="cov"></div><p class="note" style="margin-top:6px">ตัวเลขใต้แถบ = จำนวนพนักงานที่อยู่ในแต่ละชั่วโมง (06.00–24.00 น.)</p></div></div>
+  </section>
+
+  <section id="tab-staff" hidden>
+    <form class="form" id="sForm">
+      <b id="fTitle">เพิ่มพนักงานพาร์ททาม</b>
+      <div class="two">
+        <label>ชื่อ – ชื่อเล่น<input type="text" id="fName" required maxlength="60" placeholder="เช่น มายด์"></label>
+        <label>สาขา<select id="fBranch"></select></label>
+        <label>ประเภท<select id="fType"><option>Part time</option><option>Part time Full</option></select></label>
+        <label>ค่าแรง / ชั่วโมง (บาท)<input type="number" id="fRate" min="0" step="1" inputmode="decimal" placeholder="ไม่ระบุก็ได้"></label>
+      </div>
+      <div><span class="note">วันหยุดประจำสัปดาห์</span><div class="chk" id="fOff"></div></div>
+      <div class="two">
+        <div><span class="note">เวลาเข้าปกติ</span><span class="ts" id="fS"></span></div>
+        <div><span class="note">เวลาออกปกติ</span><span class="ts" id="fE"></span></div>
+      </div>
+      <div class="ded"><button class="pri" type="submit" id="fSave">บันทึก</button><button type="button" id="fCancel" hidden>ยกเลิก</button></div>
+    </form>
+    <div class="scroll"><table><thead><tr><th>ชื่อ</th><th>สาขา</th><th>ประเภท</th><th>วันหยุด</th><th>เวลาปกติ</th><th class="tot">ค่าแรง/ชม.</th><th></th></tr></thead><tbody id="sBody"></tbody></table></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
