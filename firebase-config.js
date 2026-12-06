@@ -1,9 +1,9 @@
-// วางค่าจาก Firebase Console ตรงนี้ (Project settings → Your apps → Web app → SDK setup and configuration → Config)
+// ค่าการเชื่อมต่อ Firebase ของโปรเจกต์ GRAPH-PARTTIME
 window.FIREBASE_CONFIG = {
-  apiKey: "ใส่ apiKey",
-  authDomain: "ใส่ authDomain",
-  projectId: "ใส่ projectId",
-  storageBucket: "ใส่ storageBucket",
-  messagingSenderId: "ใส่ messagingSenderId",
-  appId: "ใส่ appId"
+  apiKey: "AIzaSyBImMZF_9cCS6hWripurmYOFeRR3wuUmrQ",
+  authDomain: "graph-parttime.firebaseapp.com",
+  projectId: "graph-parttime",
+  storageBucket: "graph-parttime.firebasestorage.app",
+  messagingSenderId: "135133158922",
+  appId: "1:135133158922:web:a8c89b713d882c344dc9f3"
 };
